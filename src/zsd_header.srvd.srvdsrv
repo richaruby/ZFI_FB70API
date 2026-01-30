@@ -1,0 +1,5 @@
+@EndUserText.label: 'Header structure'
+define service ZSD_HEADER {
+  expose ZC_HEADERN;
+  expose ZCFI_FB70_ITEM;
+}

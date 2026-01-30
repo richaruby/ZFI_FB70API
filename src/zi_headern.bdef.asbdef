@@ -1,0 +1,27 @@
+managed implementation in class zbp_i_headern unique;
+strict ( 2 );
+
+define behavior for ZI_HEADERN //alias <alias_name>
+persistent table zfi_fb70_hdr
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+  create ( authorization : global );
+  update;
+  delete;
+  field ( readonly ) DocumentId;
+  association _Items { create; }
+}
+
+define behavior for ZFI_FB70_ITEM //alias <alias_name>
+persistent table zfi_fb70_itm
+lock dependent by _Header
+authorization dependent by _Header
+//etag master <field_name>
+{
+  update;
+  delete;
+  field ( readonly ) DocumentId, ItemNo;
+  association _Header;
+}
